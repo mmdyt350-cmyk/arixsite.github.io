@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ARIX SITE | Armin Arix</title>
+
 <style>
 * { box-sizing: border-box; }
 
@@ -15,15 +16,15 @@ body {
   color: white;
   text-align: center;
   background:
-    repeating-linear-gradient(135deg, transparent 0 55px, #171022 56px 58px, transparent 59px 100px),
-    repeating-linear-gradient(45deg, transparent 0 75px, #211333 76px 78px, transparent 79px 130px),
-    linear-gradient(135deg, #08060e, #170b28, #08060e);
-  padding: 30px 16px;
+    repeating-linear-gradient(135deg,transparent 0 55px,#171022 56px 58px,transparent 59px 100px),
+    repeating-linear-gradient(45deg,transparent 0 75px,#211333 76px 78px,transparent 79px 130px),
+    linear-gradient(135deg,#08060e,#170b28,#08060e);
+  padding: 20px 15px 40px;
 }
 
 header {
   max-width: 850px;
-  margin: 0 auto 65px;
+  margin: 0 auto 55px;
   padding: 18px 25px;
   border: 1px solid #a855f7;
   border-radius: 18px;
@@ -31,6 +32,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 15px;
 }
 
 .logo {
@@ -40,10 +42,22 @@ header {
   text-shadow: 0 0 12px #a855f7;
 }
 
-nav { color: #ddd; font-size: 14px; }
+.menu-trigger {
+  border: 1px solid #c084fc;
+  background: #211331;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  box-shadow: 0 0 10px #a855f7;
+}
+
+.menu-trigger:hover { background: #7134a8; }
 
 h1 {
-  font-size: clamp(25px, 5vw, 39px);
+  font-size: clamp(24px,5vw,39px);
   text-shadow: 0 0 18px #a855f7;
   margin-bottom: 15px;
 }
@@ -54,10 +68,10 @@ h1 {
 }
 
 .buttons {
-  width: min(100%, 650px);
+  width: min(100%,650px);
   margin: auto;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2,1fr);
   gap: 20px;
 }
 
@@ -71,23 +85,23 @@ h1 {
   text-decoration: none;
   font-size: 18px;
   font-weight: bold;
-  box-shadow: 0 0 8px var(--c), inset 0 0 8px #ffffff12;
+  box-shadow: 0 0 8px var(--c),inset 0 0 8px #ffffff12;
   transition: .25s;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .btn:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   background: var(--c);
   color: #08060e;
   box-shadow: 0 0 25px var(--c);
 }
 
 .donate {
-  grid-column: 1 / -1;
+  grid-column: 1/-1;
   --c: #ffffff;
   background: #050505;
-  border-color: white;
-  box-shadow: 0 0 12px white;
 }
 
 footer {
@@ -96,10 +110,203 @@ footer {
   font-size: 13px;
 }
 
-@media(max-width: 480px) {
-  header { margin-bottom: 45px; }
+.page {
+  display: none;
+  max-width: 850px;
+  margin: auto;
+  animation: appear .3s ease;
+}
+
+.page.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.back {
+  display: inline-block;
+  margin: 0 0 25px;
+  border: 1px solid #c084fc;
+  background: #211331;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.menu-panel {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 25px;
+  background: #120b1d;
+  border: 2px solid #a855f7;
+  border-radius: 20px;
+  box-shadow: 0 0 25px #a855f755;
+}
+
+.menu-option {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  margin: 12px 0;
+  border: 1px solid #a855f7;
+  border-radius: 12px;
+  color: white;
+  background: #211331;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 17px;
+  transition: .2s;
+}
+
+.menu-option:hover {
+  background: #7134a8;
+  transform: scale(1.02);
+}
+
+.about-page {
+  padding: 30px 20px;
+  border: 2px solid #111;
+  border-radius: 18px;
+  color: #211331;
+  background:
+    repeating-linear-gradient(135deg,transparent 0 35px,#171022 36px 38px,transparent 39px 75px),
+    linear-gradient(120deg,#fff,#cda5ff);
+}
+
+.about-content {
+  background: #ffffffed;
+  border: 2px solid #111;
+  border-radius: 15px;
+  padding: 25px;
+  text-align: right;
+  line-height: 2.3;
+}
+
+.about-content h2 { text-align: center; }
+
+.support-page {
+  padding: 30px 20px;
+  border: 2px solid #080808;
+  border-radius: 18px;
+  color: white;
+  background:
+    repeating-linear-gradient(135deg,transparent 0 35px,#080808 36px 38px,transparent 39px 75px),
+    linear-gradient(120deg,#7518a8,#18a86a);
+}
+
+.support-content {
+  padding: 30px 20px;
+  background: #100d19ed;
+  border: 2px solid #111;
+  border-radius: 15px;
+  line-height: 2.5;
+  font-size: 18px;
+}
+
+.support-content a { color: #86efac; }
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.game-card {
+  background: #160d24;
+  border: 2px solid #a855f7;
+  border-radius: 15px;
+  padding: 20px 10px;
+  box-shadow: 0 0 12px #a855f755;
+}
+
+.game-card .emoji { font-size: 42px; }
+
+.game-card h3 { font-size: 16px; }
+
+.game-card button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 15px;
+  background: #a855f7;
+  color: white;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.game-area {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  background: #100b19;
+  border: 1px solid #a855f7;
+  border-radius: 15px;
+}
+
+.game-area.active { display: block; }
+
+canvas {
+  display: block;
+  width: min(100%,400px);
+  height: auto;
+  margin: 15px auto;
+  border: 3px solid #a855f7;
+  background: #08060e;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+.game-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px auto;
+}
+
+.game-controls button, .game-action {
+  background: #7134a8;
+  color: white;
+  border: 1px solid #c084fc;
+  border-radius: 9px;
+  padding: 11px 17px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.status {
+  color: #d8b4fe;
+  margin: 12px;
+  min-height: 25px;
+}
+
+.doz-grid {
+  display: grid;
+  grid-template-columns: repeat(3,75px);
+  gap: 7px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.doz-cell {
+  height: 75px;
+  font-size: 30px;
+  background: #211331;
+  border: 2px solid #a855f7;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+@media(max-width:550px) {
+  header { margin-bottom: 40px; }
+  .games-grid { grid-template-columns: 1fr; }
   .buttons { gap: 13px; }
   .btn { font-size: 15px; padding: 16px 5px; }
+  .doz-grid { grid-template-columns: repeat(3,65px); }
+  .doz-cell { height: 65px; }
 }
 </style>
 </head>
@@ -108,8 +315,11 @@ footer {
 
 <header>
   <div class="logo">ARMIN ARIX</div>
-  <nav>منوی اصلی</nav>
+  <button class="menu-trigger" onclick="showPage('menu')">☰ منوی اصلی</button>
 </header>
+
+<!-- صفحه اصلی -->
+<section id="home" class="page active">
 
 <h1>به سایت رسمی Arix Site خوش اومدید!</h1>
 <p class="subtitle">تمام شبکه های اجتماعی من در یک مکان</p>
@@ -139,9 +349,367 @@ href="https://daramet.com/ArminArix" target="_blank">Donate ♡</a>
 
 </div>
 
-<footer>
-© 2026 ARMIN ARIX | ARIX SITE
-</footer>
+</section>
+
+<!-- پنل منو -->
+<section id="menu" class="page">
+<h1>پنل اصلی</h1>
+<p class="subtitle">به پنل ARIX SITE خوش آمدید</p>
+
+<div class="menu-panel">
+<button class="menu-option" onclick="showPage('home')">🏠 منوی اصلی</button>
+<button class="menu-option" onclick="showPage('about')">💜 درباره سایت</button>
+<button class="menu-option" onclick="showPage('support')">🎧 پشتیبانی</button>
+<button class="menu-option" onclick="showPage('games')">🎮 بازی</button>
+</div>
+</section>
+
+<!-- درباره سایت -->
+<section id="about" class="page about-page">
+<button class="back" onclick="showPage('menu')">→ بازگشت به پنل</button>
+
+<div class="about-content">
+<h2>💜 درباره ربات تلگرامی Armin Arix</h2>
+
+<p>
+۱. به دنیای ربات تلگرامی Armin Arix خوش آمدید!
+<br>
+۲. این ربات یکی از راه‌های ارتباطی مجموعه ARIX با کاربران است.
+<br>
+۳. برای ورود به دنیای ربات، کافی است آیدی آن را در تلگرام جست‌وجو کنید.
+<br>
+۴. آیدی رسمی ربات: @ArminArix_Bot
+<br>
+۵. می‌توانید ربات را در تلگرام باز کنید و با آن آشنا شوید.
+<br>
+۶. امکانات ربات را می‌توانید از طریق خود ربات بررسی کنید.
+<br>
+۷. تجربه کار با ربات از طریق تلگرام در دسترس شماست.
+<br>
+۸. برای دریافت اطلاعات بیشتر درباره امکانات آن، پیام‌های راهنمای ربات را دنبال کنید.
+<br>
+۹. نظرات و پیشنهادهای شما می‌توانند به بهتر شدن مجموعه ARIX کمک کنند.
+<br>
+۱۰. به خانواده ARIX خوش آمدید؛ از همراهی شما سپاسگزاریم!
+</p>
+
+<a class="btn" style="--c:#a855f7;display:block"
+href="https://t.me/ArminArix_Bot" target="_blank">ورود به ربات تلگرام</a>
+</div>
+</section>
+
+<!-- پشتیبانی -->
+<section id="support" class="page support-page">
+<button class="back" onclick="showPage('menu')">→ بازگشت به پنل</button>
+
+<div class="support-content">
+<h2>💚 پشتیبانی ARIX SITE</h2>
+<p>
+درصورت وجود هر مشکل یا نظر درباره ی سایت میتوانید در چنل تلگرام
+<a href="https://t.me/Arix_Team" target="_blank">@Arix_Team</a>
+عضو شوید و در بخش گپ نظر یا مورد خودتون رو ثبت کنید.
+</p>
+
+<a class="btn" style="--c:#00ff83;display:block"
+href="https://t.me/Arix_Team" target="_blank">ورود به کانال تلگرام</a>
+</div>
+</section>
+
+<!-- بازی ها -->
+<section id="games" class="page">
+<button class="back" onclick="showPage('menu')">→ بازگشت به پنل</button>
+<h1>🎮 دنیای بازی های پیکسلی</h1>
+<p class="subtitle">یکی از بازی ها رو انتخاب کن و شروع کن!</p>
+
+<div class="games-grid">
+
+<div class="game-card">
+<div class="emoji">🐍</div>
+<h3>Snake</h3>
+<p>مار رو هدایت کن و امتیاز بگیر!</p>
+<button onclick="openGame('snake')">شروع بازی</button>
+</div>
+
+<div class="game-card">
+<div class="emoji">❌</div>
+<h3>Tic Tac Toe</h3>
+<p>در بازی دوز برنده شو!</p>
+<button onclick="openGame('doz')">شروع بازی</button>
+</div>
+
+<div class="game-card">
+<div class="emoji">⭐</div>
+<h3>Star Catcher</h3>
+<p>ستاره ها رو بگیر و امتیاز جمع کن!</p>
+<button onclick="openGame('star')">شروع بازی</button>
+</div>
+
+</div>
+
+<!-- بازی مار -->
+<div id="snake" class="game-area">
+<h2>🐍 Snake</h2>
+<p class="status" id="snakeScore">امتیاز: 0</p>
+<canvas id="snakeCanvas" width="320" height="320"></canvas>
+<div class="game-controls">
+<button onclick="snakeDirection(0,-1)">⬆️</button>
+<button onclick="snakeDirection(-1,0)">⬅️</button>
+<button onclick="snakeDirection(0,1)">⬇️</button>
+<button onclick="snakeDirection(1,0)">➡️</button>
+</div>
+<button class="game-action" onclick="startSnake()">شروع دوباره</button>
+<p class="subtitle">با کلیدهای جهت‌دار کیبورد یا دکمه‌ها بازی کن.</p>
+</div>
+
+<!-- بازی دوز -->
+<div id="doz" class="game-area">
+<h2>❌ بازی دوز</h2>
+<p class="status" id="dozStatus">نوبت X</p>
+<div class="doz-grid" id="dozGrid"></div>
+<button class="game-action" onclick="resetDoz()">شروع دوباره</button>
+</div>
+
+<!-- بازی ستاره -->
+<div id="star" class="game-area">
+<h2>⭐ Star Catcher</h2>
+<p class="status" id="starScore">امتیاز: 0</p>
+<canvas id="starCanvas" width="320" height="320"></canvas>
+<div class="game-controls">
+<button onclick="moveStarPlayer(-1)">⬅️ چپ</button>
+<button onclick="moveStarPlayer(1)">راست ➡️</button>
+</div>
+<button class="game-action" onclick="startStar()">شروع دوباره</button>
+<p class="subtitle">ستاره‌ها رو بگیر و از برخورد با سنگ‌ها دوری کن!</p>
+</div>
+
+</section>
+
+<footer>© 2026 ARMIN ARIX | ARIX SITE</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.game-area').forEach(g => g.classList.remove('active'));
+  stopGames();
+  window.scrollTo(0,0);
+}
+
+function openGame(id) {
+  document.querySelectorAll('.game-area').forEach(g => g.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id === 'snake') startSnake();
+  if(id === 'doz') resetDoz();
+  if(id === 'star') startStar();
+}
+
+let snakeTimer = null;
+let starTimer = null;
+
+function stopGames() {
+  clearInterval(snakeTimer);
+  clearInterval(starTimer);
+  snakeTimer = null;
+  starTimer = null;
+}
+
+/* بازی مار */
+
+const snakeCanvas = document.getElementById('snakeCanvas');
+const sctx = snakeCanvas.getContext('2d');
+let snake, food, sx, sy, snakePoints, snakeOver;
+
+function drawSnake() {
+  sctx.fillStyle = '#08060e';
+  sctx.fillRect(0,0,320,320);
+
+  sctx.fillStyle = '#00ff83';
+  snake.forEach(p => sctx.fillRect(p.x*16+1,p.y*16+1,14,14));
+
+  sctx.fillStyle = '#ff35a5';
+  sctx.fillRect(food.x*16+2,food.y*16+2,12,12);
+}
+
+function startSnake() {
+  clearInterval(snakeTimer);
+  snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+  food = {x:15,y:10};
+  sx=1; sy=0;
+  snakePoints=0;
+  snakeOver=false;
+  document.getElementById('snakeScore').textContent='امتیاز: 0';
+  drawSnake();
+  snakeTimer=setInterval(tickSnake,130);
+}
+
+function snakeDirection(x,y) {
+  if(x === -sx && y === -sy) return;
+  sx=x; sy=y;
+}
+
+function tickSnake() {
+  let head={x:snake[0].x+sx,y:snake[0].y+sy};
+  if(head.x<0 || head.x>=20 || head.y<0 || head.y>=20 ||
+     snake.some(p=>p.x===head.x && p.y===head.y)) {
+    clearInterval(snakeTimer);
+    snakeTimer=null;
+    document.getElementById('snakeScore').textContent='بازی تمام شد! امتیاز: '+snakePoints;
+    return;
+  }
+  snake.unshift(head);
+  if(head.x===food.x && head.y===food.y) {
+    snakePoints++;
+    food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};
+    document.getElementById('snakeScore').textContent='امتیاز: '+snakePoints;
+  } else snake.pop();
+  drawSnake();
+}
+
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('snake').classList.contains('active')) {
+    if(e.key==='ArrowUp') snakeDirection(0,-1);
+    if(e.key==='ArrowDown') snakeDirection(0,1);
+    if(e.key==='ArrowLeft') snakeDirection(-1,0);
+    if(e.key==='ArrowRight') snakeDirection(1,0);
+  }
+});
+
+/* بازی دوز */
+
+let board=Array(9).fill('');
+let player='X';
+let dozEnded=false;
+
+function renderDoz() {
+  const grid=document.getElementById('dozGrid');
+  grid.innerHTML='';
+  board.forEach((v,i)=>{
+    let b=document.createElement('button');
+    b.className='doz-cell';
+    b.textContent=v;
+    b.onclick=()=>playDoz(i);
+    grid.appendChild(b);
+  });
+}
+
+function playDoz(i) {
+  if(board[i] || dozEnded) return;
+  board[i]=player;
+  if(checkWin(player)) {
+    document.getElementById('dozStatus').textContent=player+' برنده شد!';
+    dozEnded=true;
+  } else if(board.every(Boolean)) {
+    document.getElementById('dozStatus').textContent='مساوی شد!';
+    dozEnded=true;
+  } else {
+    player=player==='X'?'O':'X';
+    document.getElementById('dozStatus').textContent='نوبت '+player;
+  }
+  renderDoz();
+}
+
+function checkWin(p) {
+  return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
+  .some(line=>line.every(i=>board[i]===p));
+}
+
+function resetDoz() {
+  board=Array(9).fill('');
+  player='X';
+  dozEnded=false;
+  document.getElementById('dozStatus').textContent='نوبت X';
+  renderDoz();
+}
+
+/* بازی ستاره */
+
+const starCanvas=document.getElementById('starCanvas');
+const stctx=starCanvas.getContext('2d');
+let starPlayer, objects, starPoints, starOver;
+
+function startStar() {
+  clearInterval(starTimer);
+  starPlayer=140;
+  objects=[];
+  starPoints=0;
+  starOver=false;
+  document.getElementById('starScore').textContent='امتیاز: 0';
+  drawStar();
+  starTimer=setInterval(tickStar,45);
+}
+
+function moveStarPlayer(d) {
+  starPlayer=Math.max(0,Math.min(280,starPlayer+d*22));
+  drawStar();
+}
+
+function drawStar() {
+  stctx.fillStyle='#08060e';
+  stctx.fillRect(0,0,320,320);
+  stctx.fillStyle='#a855f7';
+  stctx.fillRect(starPlayer,280,40,20);
+  stctx.fillStyle='#ffffff';
+  stctx.fillRect(starPlayer+15,284,10,8);
+
+  objects.forEach(o=>{
+    stctx.font='22px Arial';
+    stctx.fillStyle=o.type==='star'?'#ffe45c':'#ff416c';
+    stctx.fillText(o.type==='star'?'★':'■',o.x,o.y);
+  });
+}
+
+function tickStar() {
+  if(Math.random()<0.035) {
+    objects.push({
+      x:Math.floor(Math.random()*290),
+      y:0,
+      type:Math.random()<0.72?'star':'rock'
+    });
+  }
+
+  objects.forEach(o=>o.y+=3);
+  objects=objects.filter(o=>o.y<320);
+
+  objects.forEach(o=>{
+    if(o.y>260 && o.y<310 && o.x>starPlayer-15 && o.x<starPlayer+45) {
+      if(o.type==='star') {
+        starPoints++;
+        document.getElementById('starScore').textContent='امتیاز: '+starPoints;
+        o.y=400;
+      } else {
+        starOver=true;
+      }
+    }
+  });
+
+  drawStar();
+
+  if(starOver) {
+    clearInterval(starTimer);
+    starTimer=null;
+    document.getElementById('starScore').textContent='برخورد کردی! امتیاز نهایی: '+starPoints;
+  }
+}
+
+starCanvas.addEventListener('pointermove',e=>{
+  if(!document.getElementById('star').classList.contains('active')) return;
+  const r=starCanvas.getBoundingClientRect();
+  starPlayer=Math.max(0,Math.min(280,(e.clientX-r.left)*320/r.width-20));
+  drawStar();
+});
+
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('star').classList.contains('active')) {
+    if(e.key==='ArrowLeft') moveStarPlayer(-1);
+    if(e.key==='ArrowRight') moveStarPlayer(1);
+  }
+});
+
+startSnake();
+resetDoz();
+startStar();
+stopGames();
+</script>
 
 </body>
 </html>
