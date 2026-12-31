@@ -424,7 +424,6 @@ footer {
 
 <main>
 
-<!-- صفحه اصلی -->
 <section class="page active" id="home">
 
     <h1 class="home-title">
@@ -466,7 +465,7 @@ footer {
         </a>
 
         <a class="social-button"
-           style="--button-color:#9147ff"
+           style="--button-color:#53FC18"
            href="https://kick.com/arminarix"
            target="_blank">
            KICK
@@ -488,7 +487,6 @@ footer {
     </div>
 </section>
 
-<!-- درباره سایت -->
 <section class="page about-page" id="about">
 
     <h2 class="page-title">درباره سایت</h2>
@@ -522,7 +520,6 @@ footer {
     </div>
 </section>
 
-<!-- پشتیبانی -->
 <section class="page support-page" id="support">
 
     <h2 class="page-title" style="color:white;">
@@ -543,7 +540,6 @@ footer {
 
 </section>
 
-<!-- بازی ها -->
 <section class="page" id="games">
 
     <h2 class="page-title">🎮 بخش بازی ها</h2>
@@ -574,7 +570,6 @@ footer {
 
     </div>
 
-    <!-- بازی مار -->
     <div class="game-area" id="snake">
 
         <h3>🐍 بازی مار</h3>
@@ -601,7 +596,6 @@ footer {
 
     </div>
 
-    <!-- بازی دوز -->
     <div class="game-area" id="doz">
 
         <h3>⭕ بازی دوز</h3>
@@ -615,7 +609,6 @@ footer {
 
     </div>
 
-    <!-- ستاره گیر -->
     <div class="game-area" id="star">
 
         <h3>⭐ بازی ستاره گیر</h3>
@@ -651,8 +644,6 @@ footer {
 </footer>
 
 <script>
-
-// مدیریت صفحات و منو
 
 function toggleMenu() {
     document.getElementById('menuPanel').classList.toggle('show');
@@ -706,9 +697,7 @@ function stopGames() {
     clearInterval(starTimer);
 }
 
-// ======================
 // بازی مار
-// ======================
 
 const snakeCanvas = document.getElementById('snakeCanvas');
 const snakeCtx = snakeCanvas.getContext('2d');
@@ -867,9 +856,7 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
-// ======================
 // بازی دوز
-// ======================
 
 let dozBoard = Array(9).fill('');
 let dozPlayer = 'X';
@@ -933,9 +920,7 @@ function resetDoz() {
     renderDoz();
 }
 
-// ======================
 // بازی ستاره گیر
-// ======================
 
 const starCanvas = document.getElementById('starCanvas');
 const starCtx = starCanvas.getContext('2d');
